@@ -1,0 +1,35 @@
+name: astock_dbt
+version: '1.0.0'
+config-version: 2
+
+profile: astock_postgres
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  astock_dbt:
+    ods:
+      +schema: ods
+      +materialized: view
+    dwd:
+      +schema: dwd
+      +materialized: table
+      +post-hook: "ANALYZE {{ this }}"
+    dws:
+      +schema: dws
+      +materialized: incremental
+      +unique_key: ['code', 'trade_date']
+    ads:
+      +schema: ads
+      +materialized: table
+      +post-hook: "ANALYZE {{ this }}"
+
+vars:
+  train_start_date: '2018-01-01'
+  lookback_days: 90

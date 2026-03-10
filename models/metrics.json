@@ -1,0 +1,26 @@
+{
+  "best_model": "gradient_boosting",
+  "results": {
+    "logistic_regression": {
+      "auc_mean": 0.4991324633203164,
+      "auc_std": 0.02626572410785538,
+      "f1_mean": 0.3343489482629927,
+      "precision_mean": 0.2638432825348713,
+      "accuracy_mean": 0.5241935483870969
+    },
+    "random_forest": {
+      "auc_mean": 0.4901695853646772,
+      "auc_std": 0.004693196785409814,
+      "f1_mean": 0.29986640012642146,
+      "precision_mean": 0.2636412443476551,
+      "accuracy_mean": 0.5497311827956989
+    },
+    "gradient_boosting": {
+      "auc_mean": 0.5143939873750961,
+      "auc_std": 0.007010818460958826,
+      "f1_mean": 0.16704545454545458,
+      "precision_mean": 0.3566017316017316,
+      "accuracy_mean": 0.7150537634408601
+    }
+  }
+}

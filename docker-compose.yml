@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # ── PostgreSQL 数据仓库 ──────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: astock_postgres
+    environment:
+      POSTGRES_USER:     astock_user
+      POSTGRES_PASSWORD: astock_pass
+      POSTGRES_DB:       astock
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U astock_user -d astock"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Jupyter Notebook（本地开发调试）────────────────────────
+  jupyter:
+    image: jupyter/pyspark-notebook:spark-3.4.0
+    container_name: astock_jupyter
+    environment:
+      JUPYTER_ENABLE_LAB:  yes
+      JUPYTER_TOKEN:       astock_token
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - ./src:/home/jovyan/src
+      - ./data:/home/jovyan/data
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: astock_network

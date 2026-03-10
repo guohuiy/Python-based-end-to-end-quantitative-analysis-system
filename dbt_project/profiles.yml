@@ -1,0 +1,36 @@
+astock_dbt:
+  target: dev
+  outputs:
+    # 本地开发环境
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: astock_user
+      password: "{{ env_var('PG_PASSWORD') }}"
+      dbname: astock
+      schema: public
+      threads: 4
+      keepalives_idle: 0
+    # CI 环境（GitHub Actions）
+    ci:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: astock_user
+      password: astock_pass
+      dbname: astock_test
+      schema: public
+      threads: 2
+    # 生产环境
+    prod:
+      type: postgres
+      host: "{{ env_var('PG_HOST') }}"
+      port: "{{ env_var('PG_PORT', '5432') | int }}"
+      user: "{{ env_var('PG_USER') }}"
+      password: "{{ env_var('PG_PASSWORD') }}"
+      dbname: "{{ env_var('PG_DATABASE') }}"
+      schema: public
+      threads: 8
+      keepalives_idle: 0
+      connect_timeout: 10
